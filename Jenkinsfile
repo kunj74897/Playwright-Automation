@@ -97,30 +97,33 @@ pipeline {
 
             echo 'STEP 4: SEND EMAIL WITH ZIP ATTACHMENT'
 
-            emailext(
-                to: 'kunj1736@gmail.com, jayesh@qable.io',
-                subject: "Playwright Automation - Build #${BUILD_NUMBER} - ${currentBuild.currentResult}",
-                mimeType: 'text/html',
-                body: """
-                    <h2>Playwright Automation Execution Report</h2>
+          // Email notification disabled
+/*
+emailext(
+    to: 'kunj1736@gmail.com, jayesh@qable.io',
+    subject: "Playwright Automation - Build #${BUILD_NUMBER} - ${currentBuild.currentResult}",
+    mimeType: 'text/html',
+    body: """
+        <h2>Playwright Automation Execution Report</h2>
 
-                    <p>Hello Team,</p>
+        <p>Hello Team,</p>
 
-                    <p>Playwright automation execution has completed.</p>
+        <p>Playwright automation execution has completed.</p>
 
-                    <p><b>Project:</b> ${env.JOB_NAME}</p>
-                    <p><b>Build Number:</b> ${env.BUILD_NUMBER}</p>
-                    <p><b>Build Status:</b> ${currentBuild.currentResult}</p>
+        <p><b>Project:</b> ${env.JOB_NAME}</p>
+        <p><b>Build Number:</b> ${env.BUILD_NUMBER}</p>
+        <p><b>Build Status:</b> ${currentBuild.currentResult}</p>
 
-                    <p><b>Build URL:</b>
-                    <a href="${env.BUILD_URL}">${env.BUILD_URL}</a></p>
+        <p><b>Build URL:</b>
+        <a href="${env.BUILD_URL}">${env.BUILD_URL}</a></p>
 
-                    <p>Please find the Playwright HTML report ZIP attached, if generated.</p>
+        <p>Please find the Playwright HTML report ZIP attached, if generated.</p>
 
-                    <p>Regards,<br>Automation Testing Team</p>
-                """,
-                attachmentsPattern: 'playwright-report.zip'
-            )
+        <p>Regards,<br>Automation Testing Team</p>
+    """,
+    attachmentsPattern: 'playwright-report.zip'
+)
+*/
         }
     }
 }
